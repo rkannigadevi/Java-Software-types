@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Programming Fundamentals | Learn Coding Visualized</title>
+    <meta name="description" content="An interactive educational website for first-year engineering students to master programming fundamentals using visual illustrations, analogies, simulators, and quizzes.">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Completion Progress Bar -->
+    <div class="scroll-progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div class="scroll-progress-bar" id="top-progress-bar"></div>
+    </div>
+
+    <!-- Canvas Confetti Overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header & Sticky Navigation -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo" aria-label="Programming Fundamentals Home">
+                <i class="fas fa-terminal"></i>
+                <span>ProgFundamentals  Dr.R.Kanniga Devi</span>
+            </a>
+            
+            <nav class="nav-links" id="navbar-links" aria-label="Main Navigation">
+                <a href="#software-types" class="nav-link">Software Types</a>
+                <a href="#languages" class="nav-link">Languages</a>
+                <a href="#evolution" class="nav-link">Evolution</a>
+                <a href="#open-closed" class="nav-link">Open vs Proprietary</a>
+                <a href="#compiler-interpreter" class="nav-link">Compiler vs Interpreter</a>
+                <a href="#independence" class="nav-link">Portability</a>
+                <a href="#procedural-oop" class="nav-link">OOP vs Procedural</a>
+                <a href="#quiz" class="nav-link">Quiz</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Switcher Toggle -->
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" aria-label="Toggle Dark/Light Mode">
+                        <div class="slider">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </div>
+                    </label>
+                </div>
+                
+                <!-- Circular Learning Completion Tracker -->
+                <div class="progress-ring-container" id="nav-progress-ring" title="Your overall learning progress">
+                    <svg class="progress-ring" width="36" height="36">
+                        <circle class="progress-ring__circle" stroke="var(--accent-secondary)" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                    </svg>
+                    <span class="progress-text">0%</span>
+                </div>
+
+                <!-- Hamburger menu icon for mobile screens -->
+                <div class="burger" aria-label="Toggle navigation menu" role="button">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Landing Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-anim"></div>
+        <div class="container">
+            <div class="hero-content reveal-left">
+                <div class="hero-badge">
+                    <i class="fas fa-graduation-cap"></i> First-Year Engineering Portal
+                </div>
+                <h1 class="hero-title">Programming Fundamentals</h1>
+                <p class="hero-subtitle">Learn computer programming concepts through visual explanations, analogies, live execution simulators, and interactive labs that make learning enjoyable.</p>
+                <div class="hero-actions">
+                    <a href="#software-types" class="btn btn-primary" id="btn-start-learning">
+                        <i class="fas fa-play"></i> Start Learning
+                    </a>
+                    <a href="#quiz" class="btn btn-secondary">
+                        <i class="fas fa-trophy"></i> Practice Quiz
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image-wrapper reveal-right">
+                <!-- SVG Computer Coding Illustration -->
+                <svg class="hero-illustration" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="50" y="40" width="400" height="260" rx="15" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="4"/>
+                    <rect x="65" y="55" width="370" height="210" rx="8" fill="#1e1e2f"/>
+                    <rect x="50" y="298" width="400" height="12" fill="#334155"/>
+                    <path d="M190 310L160 360H340L310 310H190Z" fill="#1e293b" stroke="var(--border-color)" stroke-width="4"/>
+                    <rect x="140" y="360" width="220" height="15" rx="5" fill="#334155"/>
+                    
+                    <!-- Inside Screen Code Mockup -->
+                    <rect x="80" y="80" width="80" height="12" rx="4" fill="var(--accent-primary)"/>
+                    <rect x="80" y="102" width="150" height="12" rx="4" fill="var(--accent-secondary)"/>
+                    <rect x="110" y="124" width="100" height="12" rx="4" fill="var(--accent-tertiary)"/>
+                    <rect x="110" y="146" width="130" height="12" rx="4" fill="var(--text-secondary)"/>
+                    <rect x="80" y="168" width="60" height="12" rx="4" fill="var(--accent-primary)"/>
+                    <rect x="110" y="190" width="90" height="12" rx="4" fill="#eab308"/>
+                    
+                    <circle cx="90" cy="235" r="8" fill="#ef4444"/>
+                    <circle cx="110" cy="235" r="8" fill="#eab308"/>
+                    <circle cx="130" cy="235" r="8" fill="#22c55e"/>
+                    
+                    <!-- Floating Icons around the screen -->
+                    <g class="glow-effect">
+                        <circle cx="430" cy="70" r="22" fill="var(--card-bg)" stroke="var(--border-color)"/>
+                        <circle cx="60" cy="330" r="22" fill="var(--card-bg)" stroke="var(--border-color)"/>
+                        <circle cx="440" cy="310" r="22" fill="var(--card-bg)" stroke="var(--border-color)"/>
+                    </g>
+                </svg>
+                
+                <!-- Floating tags -->
+                <div class="floating-icon float-1" aria-hidden="true"><i class="fab fa-js"></i></div>
+                <div class="floating-icon float-2" aria-hidden="true"><i class="fab fa-python"></i></div>
+                <div class="floating-icon float-3" aria-hidden="true"><i class="fab fa-java"></i></div>
+                <div class="floating-icon float-4" aria-hidden="true"><i class="fas fa-code"></i></div>
+            </div>
+        </div>
+
+        <a href="#software-types" class="scroll-indicator" aria-label="Scroll down to Software Types">
+            <span>Explore Topics</span>
+            <div class="mouse">
+                <div class="wheel-scroll"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- Main Content Container -->
+    <main>
+
+        <!-- SECTION 1 – Software Types -->
+        <section id="software-types">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 1</span>
+                    <h2 class="section-title">Software Classifications</h2>
+                    <p class="section-desc">Computer systems are split into two primary types of software. Let's look at how they function and coordinate hardware.</p>
+                </div>
+
+                <div class="software-grid">
+                    <!-- Application Software -->
+                    <div class="glass-card reveal-left">
+                        <div class="logo" style="font-size:1.5rem; margin-bottom:1rem;">
+                            <i class="fas fa-th-large" style="color:var(--accent-secondary);"></i>
+                            <h3>Application Software</h3>
+                        </div>
+                        <p><strong>Definition:</strong> User-oriented software designed to perform specific tasks, help users solve problems, or provide entertainment.</p>
+                        <br>
+                        <p><strong>Purpose:</strong> Serves the final user directly, operating above the system software layer to handle specialized functional demands.</p>
+                        
+                        <div class="software-illustrations">
+                            <svg class="software-svg" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Household Appliances analogy graphic -->
+                                <rect x="30" y="20" width="140" height="90" rx="10" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="3"/>
+                                <rect x="45" y="30" width="80" height="70" rx="5" fill="#e2e8f0"/>
+                                <circle cx="85" cy="65" r="20" fill="var(--text-secondary)" opacity="0.3"/>
+                                <circle cx="150" cy="40" r="6" fill="#ef4444"/>
+                                <circle cx="150" cy="55" r="6" fill="#22c55e"/>
+                                <rect x="140" y="70" width="20" height="30" rx="3" fill="#334155"/>
+                                <text x="100" y="135" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">Appliance (Specific Task)</text>
+                            </svg>
+                        </div>
+
+                        <ul class="list-features">
+                            <li><i class="fas fa-check-circle"></i> High user interaction</li>
+                            <li><i class="fas fa-check-circle"></i> Size ranges from small to very large</li>
+                            <li><i class="fas fa-check-circle"></i> Written in high-level programming languages</li>
+                        </ul>
+
+                        <div class="example-badges">
+                            <span class="badge"><i class="fas fa-file-word" style="color:#2b579a;"></i> MS Word</span>
+                            <span class="badge"><i class="fas fa-play-circle" style="color:#ff8800;"></i> VLC Player</span>
+                            <span class="badge"><i class="fab fa-chrome" style="color:#4285f4;"></i> Chrome</span>
+                            <span class="badge"><i class="fas fa-paint-brush" style="color:#31a8ff;"></i> Photoshop</span>
+                        </div>
+
+                        <div class="pros-cons-grid">
+                            <div class="pros-box">
+                                <h5>Advantages</h5>
+                                <p>Customized for task automation; user-friendly interfaces; highly productive.</p>
+                            </div>
+                            <div class="cons-box">
+                                <h5>Disadvantages</h5>
+                                <p>Consumes RAM/Disk space; requires compatible Operating System to run.</p>
+                            </div>
+                        </div>
+
+                        <div class="analogy-box">
+                            <i class="fas fa-blender"></i>
+                            <div>
+                                <div class="analogy-title">Real-Life Analogy</div>
+                                Application software is like <strong>household appliances</strong> (blender, microwave, vacuum). Each appliance performs one specific job for the resident.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Software -->
+                    <div class="glass-card reveal-right">
+                        <div class="logo" style="font-size:1.5rem; margin-bottom:1rem;">
+                            <i class="fas fa-cog" style="color:var(--accent-primary);"></i>
+                            <h3>System Software</h3>
+                        </div>
+                        <p><strong>Definition:</strong> Infrastructure software designed to manage computer hardware resources and provide background platforms for applications.</p>
+                        <br>
+                        <p><strong>Purpose:</strong> Acts as the intermediary layer between physical hardware and application software, running continuously in background spaces.</p>
+                        
+                        <div class="software-illustrations">
+                            <svg class="software-svg" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Home Wiring analogy graphic -->
+                                <rect x="20" y="20" width="160" height="90" rx="8" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="3"/>
+                                <path d="M40 30 H160 M40 65 H160 M40 100 H160" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="5 5"/>
+                                <rect x="70" y="45" width="60" height="40" rx="4" fill="var(--accent-secondary)" opacity="0.8"/>
+                                <text x="100" y="70" text-anchor="middle" fill="#000" font-size="10" font-weight="800">POWER FLOW</text>
+                                <text x="100" y="135" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">Electricity & Wiring (Infrastr.)</text>
+                            </svg>
+                        </div>
+
+                        <ul class="list-features">
+                            <li><i class="fas fa-check-circle"></i> Low/No direct user interaction</li>
+                            <li><i class="fas fa-check-circle"></i> Runs continuously in background</li>
+                            <li><i class="fas fa-check-circle"></i> Written in low/middle-level language (C, Assembly)</li>
+                        </ul>
+
+                        <div class="example-badges">
+                            <span class="badge"><i class="fab fa-windows" style="color:#0078d7;"></i> Windows</span>
+                            <span class="badge"><i class="fab fa-linux" style="color:#f57900;"></i> Linux Kernel</span>
+                            <span class="badge"><i class="fab fa-android" style="color:#3ddc84;"></i> Android OS</span>
+                            <span class="badge"><i class="fab fa-apple" style="color:#a3aaae;"></i> macOS</span>
+                        </div>
+
+                        <div class="pros-cons-grid">
+                            <div class="pros-box">
+                                <h5>Advantages</h5>
+                                <p>Direct hardware access; efficient memory scheduling; standard file system routines.</p>
+                            </div>
+                            <div class="cons-box">
+                                <h5>Disadvantages</h5>
+                                <p>Complex programming requirements; hardware-dependent; system crash is critical.</p>
+                            </div>
+                        </div>
+
+                        <div class="analogy-box">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <div class="analogy-title">Real-Life Analogy</div>
+                                System software is like <strong>electricity wiring and plumbing</strong> in a house. Without it, none of the specific appliances (applications) can run.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Show More / Expand Panel for Utilities & Drivers -->
+                <div class="show-more-container reveal">
+                    <button class="btn btn-secondary" id="show-more-utilities">
+                        Show Utilities & Drivers <i class="fas fa-chevron-down"></i>
+                    </button>
+                    
+                    <div class="show-more-panel" id="utilities-panel">
+                        <div class="glass-card">
+                            <h4><i class="fas fa-id-card" style="color:var(--accent-secondary);"></i> Device Drivers</h4>
+                            <p style="font-size:0.875rem; margin-top:0.5rem;">Translators that allow the OS to communicate with specific hardware (like a printer or a graphics card). Without driver files, the OS doesn't know how to control external inputs.</p>
+                        </div>
+                        <div class="glass-card">
+                            <h4><i class="fas fa-toolbox" style="color:var(--accent-tertiary);"></i> Utility Programs</h4>
+                            <p style="font-size:0.875rem; margin-top:0.5rem;">Maintenance and house-keeping tools like disk defragmenters, backup software, and antivirus utilities. They optimize the system's performance and security.</p>
+                        </div>
+                        <div class="glass-card">
+                            <h4><i class="fas fa-microchip" style="color:var(--accent-primary);"></i> Firmware</h4>
+                            <p style="font-size:0.875rem; margin-top:0.5rem;">Permanent software programmed into read-only memory (ROM) of devices. Basic Input/Output System (BIOS) is firmware that initializes hardware during startup.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabbed comparison table -->
+                <div class="tabbed-comparison reveal">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="tab-summary">Core Comparison</button>
+                        <button class="tab-btn" data-tab="tab-attributes">Technical Details</button>
+                    </div>
+
+                    <div class="tab-content active" id="tab-summary">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Attribute</th>
+                                        <th>System Software</th>
+                                        <th>Application Software</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Core Responsibility</strong></td>
+                                        <td>Manages system hardware & background processes</td>
+                                        <td>Helps users complete specific user actions</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Execution Cycle</strong></td>
+                                        <td>Runs constantly from startup to shutdown</td>
+                                        <td>Runs on demand when opened by the user</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dependency</strong></td>
+                                        <td>Standalone, talks directly to the hardware</td>
+                                        <td>Dependent on system software platforms to run</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Programming language</strong></td>
+                                        <td>Middle/Low Level (C, C++, Assembly)</td>
+                                        <td>High-Level (Java, Python, JS, C#)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-attributes">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Key Driver</th>
+                                        <th>System Software</th>
+                                        <th>Application Software</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>User Interface</strong></td>
+                                        <td>Often CLI (command line) or silent background process</td>
+                                        <td>Highly graphical, user-centric GUI panels</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Complexity</strong></td>
+                                        <td>High. Developers must account for CPU registers & memory channels</td>
+                                        <td>Medium. Accesses APIs provided by the operating system</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>System Crash Impact</strong></td>
+                                        <td>Fatal. Can result in OS crash or Blue Screen of Death (BSOD)</td>
+                                        <td>Isolated. Only that specific application process terminates</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inline checkpoint mini-quiz -->
+                <div class="checkpoint-quiz reveal">
+                    <div class="checkpoint-title">
+                        <i class="fas fa-lightbulb"></i> Checkpoint Quiz #1
+                    </div>
+                    <div class="checkpoint-question">
+                        If a computer's graphics card works, but the computer cannot send images to a brand new specialized drawing tablet, what is likely missing?
+                    </div>
+                    <div class="checkpoint-options">
+                        <button class="checkpoint-btn" data-correct="false">A new Operating System installation</button>
+                        <button class="checkpoint-btn" data-correct="true" data-exp="Device Drivers are translator scripts that teach the operating system how to direct custom physical machinery.">The device driver for the drawing tablet</button>
+                        <button class="checkpoint-btn" data-correct="false">An application software like MS Word</button>
+                        <button class="checkpoint-btn" data-correct="false">Firmware replacement of motherboard ROM</button>
+                    </div>
+                    <div class="checkpoint-feedback" data-exp="Device Drivers act as software bridges translating generic OS instructions to match specific hardware components."></div>
+                </div>
+
+                <!-- Mark Section complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="software-types">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 – Programming Languages -->
+        <section id="languages">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 2</span>
+                    <h2 class="section-title">Programming Language Levels</h2>
+                    <p class="section-desc">Programming languages are classified based on their level of abstraction from physical CPU circuitry. Let's compare their behaviors.</p>
+                </div>
+
+                <div class="languages-grid">
+                    <!-- Low Level Card -->
+                    <div class="card-inner-wrapper reveal">
+                        <div class="card-flip">
+                            <!-- Front -->
+                            <div class="card-front">
+                                <div class="card-title">
+                                    <i class="fas fa-microchip"></i>
+                                    <h3>Low-Level Languages</h3>
+                                </div>
+                                <p><strong>Languages:</strong> Machine Language (Binary 1s/0s) and Assembly Language.</p>
+                                <p style="margin-top:1rem;">Directly interacts with hardware components, CPU logic, and memory registers without compilation layers.</p>
+                                <div class="analogy-box" style="margin-top:1.5rem;">
+                                    <div class="analogy-title">Analogy</div>
+                                    Talking directly to a computer's CPU in its native motherboard language.
+                                </div>
+                                <button class="card-btn-flip"><i class="fas fa-sync-alt"></i> Flip for Pros & Cons</button>
+                            </div>
+                            <!-- Back -->
+                            <div class="card-back">
+                                <h4>Low-Level Characteristics</h4>
+                                <br>
+                                <p><strong>Advantages:</strong> Executes at hardware speed; minimal RAM footprint; complete control over hardware registers.</p>
+                                <p style="margin-top:1rem;"><strong>Disadvantages:</strong> Extremely hard to read/write; non-portable (CPU architecture-specific); error-prone.</p>
+                                <button class="card-btn-flip"><i class="fas fa-sync-alt"></i> Back to Main</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Level Card -->
+                    <div class="card-inner-wrapper reveal" style="transition-delay:0.1s;">
+                        <div class="card-flip">
+                            <!-- Front -->
+                            <div class="card-front">
+                                <div class="card-title">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <h3>Middle-Level Languages</h3>
+                                </div>
+                                <p><strong>Languages:</strong> C Language, C++ (in system applications).</p>
+                                <p style="margin-top:1rem;">Bridges human readability with hardware controls. Allows structured coding patterns while supporting direct pointer operations.</p>
+                                <div class="analogy-box" style="margin-top:1.5rem;">
+                                    <div class="analogy-title">Analogy</div>
+                                    A bilingual translator translating complex concepts into native directives.
+                                </div>
+                                <button class="card-btn-flip"><i class="fas fa-sync-alt"></i> Flip for Pros & Cons</button>
+                            </div>
+                            <!-- Back -->
+                            <div class="card-back">
+                                <h4>Middle-Level Characteristics</h4>
+                                <br>
+                                <p><strong>Advantages:</strong> Code structure exists (functions/loops); direct memory addressing via pointers; lightning-fast speeds.</p>
+                                <p style="margin-top:1rem;"><strong>Disadvantages:</strong> No automated memory management (leaks occur); manual garbage collection required; medium learning curve.</p>
+                                <button class="card-btn-flip"><i class="fas fa-sync-alt"></i> Back to Main</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- High Level Card -->
+                    <div class="card-inner-wrapper reveal" style="transition-delay:0.2s;">
+                        <div class="card-flip">
+                            <!-- Front -->
+                            <div class="card-front">
+                                <div class="card-title">
+                                    <i class="fas fa-laptop-code"></i>
+                                    <h3>High-Level Languages</h3>
+                                </div>
+                                <p><strong>Languages:</strong> Python, Java, JavaScript, C#, Ruby.</p>
+                                <p style="margin-top:1rem;">Designed around human readability. Focuses on developer velocity, logic design, and platform safety by abstracting hardware operations.</p>
+                                <div class="analogy-box" style="margin-top:1.5rem;">
+                                    <div class="analogy-title">Analogy</div>
+                                    Writing commands in standard structured English instructions.
+                                </div>
+                                <button class="card-btn-flip"><i class="fas fa-sync-alt"></i> Flip for Pros & Cons</button>
+                            </div>
+                            <!-- Back -->
+                            <div class="card-back">
+                                <h4>High-Level Characteristics</h4>
+                                <br>
+                                <p><strong>Advantages:</strong> Extremely easy to read; portable across operating systems; automatic garbage disposal (memory safety).</p>
+                                <p style="margin-top:1rem;"><strong>Disadvantages:</strong> Slower execution; execution requires a virtual machine, runtime engine, or interpreter.</p>
+                                <button class="card-btn-flip"><i class="fas fa-sync-alt"></i> Back to Main</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Readability Interactive Slider Box -->
+                <div class="slider-interactive-box glass-card reveal">
+                    <h3 style="margin-bottom:1rem;"><i class="fas fa-sliders-h" style="color:var(--accent-secondary);"></i> Interactive Language level & Readability Slider</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:2rem;">Slide the control from Level 1 (Low-Level Machine) to Level 4 (High-Level Python) to visualize how readability improves, yet distance from the raw silicon increases.</p>
+                    
+                    <div class="slider-control-card">
+                        <div class="slider-input-wrapper">
+                            <label for="lang-level-slider" class="details-label">Select Abstraction Level:</label>
+                            <input type="range" id="lang-level-slider" class="level-range-slider" min="1" max="4" value="4" aria-label="Programming Language Abstraction Slider">
+                            <div class="slider-labels">
+                                <span>Lvl 1: Binary</span>
+                                <span>Lvl 2: Assembly</span>
+                                <span>Lvl 3: C Language</span>
+                                <span>Lvl 4: Python</span>
+                            </div>
+                        </div>
+
+                        <div class="code-viewer-panel">
+                            <div>
+                                <strong id="slider-code-title">High-Level: Python Language</strong>
+                                <pre id="slider-code"># Python Program: Highly abstract, developer-friendly
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("World")</pre>
+                            </div>
+                            <div class="code-desc-label" id="slider-code-desc">Python features syntax that reads like standard English. The underlying memory allocation, garbage collection, and hardware translation are entirely handled for you, maximizing development speed.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkpoint Quiz 2 -->
+                <div class="checkpoint-quiz reveal">
+                    <div class="checkpoint-title">
+                        <i class="fas fa-lightbulb"></i> Checkpoint Quiz #2
+                    </div>
+                    <div class="checkpoint-question">
+                        Why are high-level languages like Python and Java slower in execution compared to C?
+                    </div>
+                    <div class="checkpoint-options">
+                        <button class="checkpoint-btn" data-correct="false">Because they cannot be parsed into binary instructions</button>
+                        <button class="checkpoint-btn" data-correct="true" data-exp="High-level languages must pass code through virtual engines, translation layers, or garbage collection checks which adds execution latency.">They require runtime engines or interpreters to translate commands dynamically</button>
+                        <button class="checkpoint-btn" data-correct="false">Because they can only run on older microprocessors</button>
+                        <button class="checkpoint-btn" data-correct="false">Because they restrict pointer arithmetic</button>
+                    </div>
+                    <div class="checkpoint-feedback"></div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="languages">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 – Evolution Timeline -->
+        <section id="evolution">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 3</span>
+                    <h2 class="section-title">Language Evolution Timeline</h2>
+                    <p class="section-desc">Click on any language card in this vertical timeline to trace the history, creators, purposes, and key features of programming history.</p>
+                </div>
+
+                <div class="timeline-container">
+                    <!-- FORTRAN -->
+                    <div class="timeline-item timeline-left reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">FORTRAN</span>
+                                <span class="timeline-year">1957</span>
+                            </div>
+                            <div class="timeline-creator">Created by John Backus (IBM)</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Numerical & Scientific computation.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> First widely used high-level compiler system; introduced variables and loop structures.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> FORTRAN stands for <em>Formula Translation</em>.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Weather forecasting, computational physics, and aerospace engineering.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- ALGOL -->
+                    <div class="timeline-item timeline-right reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">ALGOL</span>
+                                <span class="timeline-year">1958</span>
+                            </div>
+                            <div class="timeline-creator">Created by a joint European-US Committee</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Standardizing code representations for algorithms.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Introduced nested code blocks (`begin...end`), lexical scoping, and recursive functions.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Served as the primary algorithm description syntax in journals for 30 years.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Set foundation for Pascal, C, and Java syntax layouts.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- COBOL -->
+                    <div class="timeline-item timeline-left reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">COBOL</span>
+                                <span class="timeline-year">1959</span>
+                            </div>
+                            <div class="timeline-creator">Designed by Grace Hopper & CODASYL</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Business and administrative data processing.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Highly readable, English-like syntax; strong file handling capabilities.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Stands for <em>Common Business-Oriented Language</em>. Grace Hopper was a pioneer who coined the term 'debugging'.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Legacy banking ledger transactions, government payroll mainframes.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- BASIC -->
+                    <div class="timeline-item timeline-right reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">BASIC</span>
+                                <span class="timeline-year">1964</span>
+                            </div>
+                            <div class="timeline-creator">Created by John Kemeny & Thomas Kurtz</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Teaching non-science students basic computer operations.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Easy interaction, line numbers, and simple control words.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Stands for <em>Beginner's All-purpose Symbolic Instruction Code</em>. Microsoft's first product was a BASIC interpreter.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Early personal home computers (Commodore 64, Apple II).</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Pascal -->
+                    <div class="timeline-item timeline-left reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">Pascal</span>
+                                <span class="timeline-year">1970</span>
+                            </div>
+                            <div class="timeline-creator">Created by Niklaus Wirth</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Teaching structured programming design and data typing.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Strict type safety; cleanly structured blocks; dynamic pointers.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Named in honor of the French mathematician Blaise Pascal.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Apple Lisa software development, computer science education curricula.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- C -->
+                    <div class="timeline-item timeline-right reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">C Language</span>
+                                <span class="timeline-year">1972</span>
+                            </div>
+                            <div class="timeline-creator">Created by Dennis Ritchie (Bell Labs)</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Re-writing Unix Operating System.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Direct hardware manipulation, compact operators, platform portability.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> C was created because its predecessor language was named 'B'.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> OS kernels (Linux, Windows), database engines, embedded system drivers.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- C++ -->
+                    <div class="timeline-item timeline-left reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">C++</span>
+                                <span class="timeline-year">1985</span>
+                            </div>
+                            <div class="timeline-creator">Created by Bjarne Stroustrup</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Adding Object-Oriented paradigms to C.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Classes, inheritance, polymorphism combined with C speed.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Originally named 'C with Classes' before C++ was chosen (++ is the increment operator).</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> High-end Game engines (Unreal Engine), web browsers, desktop application software.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Ada -->
+                    <div class="timeline-item timeline-right reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">Ada</span>
+                                <span class="timeline-year">1980</span>
+                            </div>
+                            <div class="timeline-creator">Designed by CII Honeywell Bull for US Dept of Defense</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Critical military and aviation operations.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Strict compiler validation checks, multi-tasking routines, safety controls.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Named in honor of Ada Lovelace, recognized as the world's first programmer.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Commercial aviation autopilot controllers, defense satellite communications.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Java -->
+                    <div class="timeline-item timeline-left reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">Java</span>
+                                <span class="timeline-year">1995</span>
+                            </div>
+                            <div class="timeline-creator">James Gosling (Sun Microsystems)</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Interactive TV boxes and write-once-run-anywhere apps.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Virtual machine execution (bytecode); automated memory recycling; strict OOP enforcement.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Originally named 'Oak' after a tree outside Gosling's window.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Enterprise server backends, Android app development, financial trading servers.</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Python -->
+                    <div class="timeline-item timeline-right reveal">
+                        <div class="timeline-card" role="button" aria-expanded="false">
+                            <div class="timeline-header-info">
+                                <span class="timeline-lang-name">Python</span>
+                                <span class="timeline-year">1991</span>
+                            </div>
+                            <div class="timeline-creator">Guido van Rossum</div>
+                            <div class="timeline-details">
+                                <div class="details-row"><span class="details-label">Purpose:</span> Readability, code compactness, developer speed.</div>
+                                <div class="details-row"><span class="details-label">Features:</span> Clean spacing format; dynamic types; massive libraries.</div>
+                                <div class="details-row"><span class="details-label">Fun Fact:</span> Named after the British comedy troupe 'Monty Python', not the snake.</div>
+                                <div class="details-row"><span class="details-label">Applications:</span> Data Science, Artificial Intelligence, Machine Learning pipelines, backend web systems (Django).</div>
+                            </div>
+                            <div class="timeline-indicator-text">Click card to expand <i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="evolution">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 – Open Source vs Proprietary Software -->
+        <section id="open-closed">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 4</span>
+                    <h2 class="section-title">Open Source vs Proprietary Software</h2>
+                    <p class="section-desc">Who owns software code? Let's check the core differences between community-driven open source and company-restricted proprietary codebases.</p>
+                </div>
+
+                <div class="oss-prop-split">
+                    <!-- Open Source -->
+                    <div class="glass-card reveal-left">
+                        <div class="logo" style="margin-bottom:1.5rem;">
+                            <i class="fas fa-code-branch" style="color:var(--accent-tertiary); font-size:1.5rem;"></i>
+                            <h3>Open Source Software</h3>
+                        </div>
+                        <p><strong>Definition:</strong> Software whose source code is released under public licenses, allowing anyone to inspect, modify, and distribute the recipe.</p>
+                        
+                        <div class="pros-cons-grid" style="margin:1.5rem 0;">
+                            <div class="pros-box">
+                                <h5>Advantages</h5>
+                                <p>Free to use; secure (audited by community); collaborative extensions; no vendor dependency.</p>
+                            </div>
+                            <div class="cons-box">
+                                <h5>Disadvantages</h5>
+                                <p>Can lack direct tech support; setup can be complex; UI might be less polished.</p>
+                            </div>
+                        </div>
+
+                        <div class="analogy-box">
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <div class="analogy-title">Recipe Analogy</div>
+                                An <strong>open cooking recipe</strong> shared online. Anyone can bake it, add ingredients, correct instructions, and share the new recipe version.
+                            </div>
+                        </div>
+
+                        <div class="example-badges" style="margin-top:1.5rem;">
+                            <span class="badge"><i class="fab fa-linux"></i> Linux OS</span>
+                            <span class="badge"><i class="fab fa-firefox"></i> Firefox</span>
+                            <span class="badge"><i class="fab fa-python"></i> Python</span>
+                            <span class="badge"><i class="fas fa-palette"></i> GIMP</span>
+                        </div>
+                    </div>
+
+                    <!-- Proprietary -->
+                    <div class="glass-card reveal-right">
+                        <div class="logo" style="margin-bottom:1.5rem;">
+                            <i class="fas fa-lock" style="color:var(--accent-primary); font-size:1.5rem;"></i>
+                            <h3>Proprietary Software</h3>
+                        </div>
+                        <p><strong>Definition:</strong> Commercial software owned by an entity. The code is kept secret (closed source), and users must purchase licensing rights to run it.</p>
+                        
+                        <div class="pros-cons-grid" style="margin:1.5rem 0;">
+                            <div class="pros-box">
+                                <h5>Advantages</h5>
+                                <p>Dedicated professional support; highly polished interfaces; standard updates; unified security.</p>
+                            </div>
+                            <div class="cons-box">
+                                <h5>Disadvantages</h5>
+                                <p>Expensive licenses; developer vendor lock-in; code modification is illegal.</p>
+                            </div>
+                        </div>
+
+                        <div class="analogy-box">
+                            <i class="fas fa-key"></i>
+                            <div>
+                                <div class="analogy-title">Recipe Analogy</div>
+                                A <strong>secret vault recipe</strong> (like Coca-Cola). Only the factory holds the blueprint, and you are only allowed to consume the finished bottle.
+                            </div>
+                        </div>
+
+                        <div class="example-badges" style="margin-top:1.5rem;">
+                            <span class="badge"><i class="fab fa-windows"></i> MS Windows</span>
+                            <span class="badge"><i class="fas fa-file-excel"></i> Microsoft Office</span>
+                            <span class="badge"><i class="fas fa-image"></i> Photoshop</span>
+                            <span class="badge"><i class="fas fa-drafting-compass"></i> AutoCAD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Recipe Playground -->
+                <div class="recipe-playground glass-card reveal">
+                    <h3><i class="fas fa-flask"></i> Interactive Recipe Sandbox</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:1.5rem;">Try modifying the recipe. In Open Source, you can add ingredients and adapt code. In Proprietary, modifying ingredients violates copyright laws.</p>
+                    
+                    <div class="recipe-cards-container">
+                        <!-- Open Source Kitchen -->
+                        <div class="glass-card" style="background:rgba(16, 185, 129, 0.02);">
+                            <h4><i class="fas fa-utensil-spoon" style="color:var(--accent-tertiary);"></i> Open Source Kitchen</h4>
+                            <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.5rem 0;">Select toppings to add to your pizza code:</p>
+                            
+                            <div class="ingredients-list" id="open-recipe-ingredients">
+                                <span class="ingredient-badge added"><i class="fas fa-check"></i> Tomato Sauce</span>
+                                <span class="ingredient-badge added"><i class="fas fa-check"></i> Mozzarella Cheese</span>
+                                <span class="ingredient-badge"><i class="fas fa-plus"></i> Mushrooms</span>
+                                <span class="ingredient-badge"><i class="fas fa-plus"></i> Pepperoni</span>
+                                <span class="ingredient-badge"><i class="fas fa-plus"></i> Olives</span>
+                            </div>
+
+                            <input type="text" id="open-recipe-notes" class="form-input" style="width:100%; margin-top:0.5rem;" placeholder="Add chef instructions here (e.g. Bake at 400C)...">
+                            <pre class="recipe-code-box" id="open-recipe-output"></pre>
+                        </div>
+
+                        <!-- Proprietary Inc. -->
+                        <div class="glass-card" style="background:rgba(239, 68, 68, 0.02);">
+                            <h4><i class="fas fa-building" style="color:#ef4444;"></i> Proprietary Cola Factory</h4>
+                            <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.5rem 0;">Try modifying Coca-Cola ingredients:</p>
+                            
+                            <div class="ingredients-list" id="prop-recipe-ingredients">
+                                <span class="ingredient-badge locked" title="LOCKED"><i class="fas fa-ban"></i> Secret Syrup</span>
+                                <span class="ingredient-badge locked" title="LOCKED"><i class="fas fa-ban"></i> Carbonated Water</span>
+                                <span class="ingredient-badge locked" title="LOCKED"><i class="fas fa-ban"></i> Sugar Cane</span>
+                                <span class="ingredient-badge locked" title="LOCKED"><i class="fas fa-ban"></i> Caffeine extract</span>
+                            </div>
+
+                            <p style="font-size:0.8rem; color:#ef4444; margin-top:1rem; border-top:1px solid var(--border-color); padding-top:0.5rem;">
+                                <i class="fas fa-exclamation-triangle"></i> License Lock: Attempting to modify proprietary blueprints throws legal alerts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="open-closed">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 – Compiler vs Interpreter -->
+        <section id="compiler-interpreter">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 5</span>
+                    <h2 class="section-title">Compiler vs Interpreter</h2>
+                    <p class="section-desc">How does code run? Let's check how Compilers and Interpreters convert written letters into CPU calculations in real-time simulators.</p>
+                </div>
+
+                <div class="playground-grid">
+                    <!-- Compiler IDE -->
+                    <div class="glass-card reveal-left">
+                        <div class="playground-header-info">
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <i class="fas fa-box" style="color:var(--accent-primary); font-size:1.25rem;"></i>
+                                <h4>Compiler Workspace (C Language)</h4>
+                            </div>
+                            <span class="playground-lang-badge lang-c">main.c</span>
+                        </div>
+
+                        <div class="code-editor-area">
+                            <div class="editor-chrome">
+                                <span class="chrome-dot" style="background:#ef4444;"></span>
+                                <span class="chrome-dot" style="background:#eab308;"></span>
+                                <span class="chrome-dot" style="background:#22c55e;"></span>
+                                <span class="editor-title">main.c</span>
+                            </div>
+                            <div class="code-lines-wrapper" id="code-c">
+                                <div class="editor-line" data-line="1"><span style="color:var(--code-keyword);">#include</span> &lt;stdio.h&gt;</div>
+                                <div class="editor-line" data-line="2"><span style="color:var(--code-keyword);">int</span> <span style="color:var(--code-function);">main</span>() {</div>
+                                <div class="editor-line" data-line="3">    <span style="color:var(--code-keyword);">int</span> x = <span style="color:var(--code-number);">5</span>;</div>
+                                <div class="editor-line" data-line="4">    <span style="color:var(--code-keyword);">int</span> y = <span style="color:var(--code-number);">10</span>;</div>
+                                <div class="editor-line" data-line="5">    <span style="color:var(--code-function);">printf</span>(<span style="color:var(--code-string);">"The sum of x and y is %d"</span>, x + y);</div>
+                                <div class="editor-line" data-line="6">    <span style="color:var(--code-keyword);">return</span> <span style="color:var(--code-number);">0</span>;</div>
+                                <div class="editor-line" data-line="7">}</div>
+                            </div>
+                        </div>
+
+                        <div class="playground-controls">
+                            <button class="btn btn-primary" id="btn-compile">
+                                <i class="fas fa-hammer"></i> Build & Compile (GCC)
+                            </button>
+                            <span style="font-size:0.75rem; color:var(--text-secondary);">Translate whole file to .exe</span>
+                        </div>
+
+                        <div class="console-label" style="margin-top:1.5rem;">C Compiler Output (Executable Terminal)</div>
+                        <div class="console-terminal" id="terminal-compile">> Click "Build & Compile" to trigger compile steps...</div>
+                    </div>
+
+                    <!-- Interpreter IDE -->
+                    <div class="glass-card reveal-right">
+                        <div class="playground-header-info">
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <i class="fas fa-stream" style="color:var(--accent-secondary); font-size:1.25rem;"></i>
+                                <h4>Interpreter Workspace (Python)</h4>
+                            </div>
+                            <span class="playground-lang-badge lang-py">main.py</span>
+                        </div>
+
+                        <div class="code-editor-area">
+                            <div class="editor-chrome">
+                                <span class="chrome-dot" style="background:#ef4444;"></span>
+                                <span class="chrome-dot" style="background:#eab308;"></span>
+                                <span class="chrome-dot" style="background:#22c55e;"></span>
+                                <span class="editor-title">main.py</span>
+                            </div>
+                            <div class="code-lines-wrapper" id="code-py">
+                                <div class="editor-line" data-line="1">x = <span style="color:var(--code-number);">5</span></div>
+                                <div class="editor-line" data-line="2">y = <span style="color:var(--code-number);">10</span></div>
+                                <div class="editor-line" data-line="3"><span style="color:var(--code-keyword);">print</span>(<span style="color:var(--code-string);">"Step 1: x ="</span>, x)</div>
+                                <div class="editor-line" data-line="4"><span style="color:var(--code-keyword);">print</span>(<span style="color:var(--code-string);">"Step 2: y ="</span>, y)</div>
+                                <div class="editor-line" data-line="5"><span style="color:var(--code-keyword);">print</span>(<span style="color:var(--code-string);">"Step 3: Sum ="</span>, x + y)</div>
+                            </div>
+                        </div>
+
+                        <div class="playground-controls" style="gap: 0.5rem;">
+                            <button class="btn btn-secondary" id="btn-interpret" style="padding:0.75rem 1rem;">
+                                <i class="fas fa-play"></i> Run Line-by-Line
+                            </button>
+                            <button class="btn btn-secondary" id="btn-interpret-err" style="background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:#f87171; padding:0.75rem 1rem;">
+                                <i class="fas fa-bug"></i> Run with Error
+                            </button>
+                        </div>
+
+                        <div class="console-label" style="margin-top:1.5rem;">Python Interpreter Console Output</div>
+                        <div class="console-terminal" id="terminal-interpret" style="color:var(--accent-secondary);">> Click a button to run the code statements...</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Comparison Table -->
+                <div class="tabbed-comparison reveal" style="margin-top:4rem;">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Compiler</th>
+                                    <th>Interpreter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Mechanism</strong></td>
+                                    <td>Translates the entire program source code into machine code in one go.</td>
+                                    <td>Translates and runs source code line-by-line during execution.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Output</strong></td>
+                                    <td>Generates a standalone executable binary file (e.g., `.exe` or `.out`).</td>
+                                    <td>Does not generate executable files. Runs inside the interpreter environment.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Speed</strong></td>
+                                    <td>Slow initial compile, but compiled files execute at CPU limit.</td>
+                                    <td>Runs instantly without build delays, but statement evaluation adds overhead.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Error Detection</strong></td>
+                                    <td>Scans the whole file. If even one syntax error exists, it fails to compile.</td>
+                                    <td>Runs until it encounters a bug. Execution halts at the error line.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Checkpoint Quiz #3 -->
+                <div class="checkpoint-quiz reveal">
+                    <div class="checkpoint-title">
+                        <i class="fas fa-lightbulb"></i> Checkpoint Quiz #3
+                    </div>
+                    <div class="checkpoint-question">
+                        If you write a 100-line script and line 42 has a math syntax bug, which system will allow you to see outputs of lines 1-41 before crashing?
+                    </div>
+                    <div class="checkpoint-options">
+                        <button class="checkpoint-btn" data-correct="false">A Compiler (like GCC)</button>
+                        <button class="checkpoint-btn" data-correct="true" data-exp="Interpreters run code line-by-line. They will execute lines 1-41, print their logs, and then crash once they process line 42.">An Interpreter (like Python)</button>
+                        <button class="checkpoint-btn" data-correct="false">A device driver script</button>
+                        <button class="checkpoint-btn" data-correct="false">Both systems execute the same way</button>
+                    </div>
+                    <div class="checkpoint-feedback"></div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="compiler-interpreter">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6 – Platform Independence and Portability -->
+        <section id="independence">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 6</span>
+                    <h2 class="section-title">Platform Independence & Portability</h2>
+                    <p class="section-desc">Can code compile once and run everywhere? Let's check the JVM charging mechanism of Java compared to the re-compiling setup of C code.</p>
+                </div>
+
+                <div class="independence-layout">
+                    <!-- Java: Platform Independence -->
+                    <div class="glass-card reveal-left">
+                        <div class="logo" style="margin-bottom:1.5rem;">
+                            <i class="fab fa-java" style="color:var(--accent-secondary); font-size:1.5rem;"></i>
+                            <h3>Platform Independence (Java)</h3>
+                        </div>
+                        <p><strong>Definition:</strong> The capability to run compiled code on any operating system without editing source code or recompiling.</p>
+                        
+                        <div class="independence-svg-box">
+                            <!-- Universal Charger SVG Diagram -->
+                            <svg class="independence-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="10" width="280" height="180" rx="8" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="2"/>
+                                <!-- Code File -->
+                                <rect x="25" y="30" width="50" height="60" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                                <text x="50" y="65" text-anchor="middle" fill="#000" font-size="10" font-weight="800">.java</text>
+                                
+                                <path d="M85 60 H115" stroke="var(--accent-secondary)" stroke-width="3" marker-end="url(#arrow)"/>
+                                
+                                <!-- Bytecode class -->
+                                <rect x="125" y="30" width="50" height="60" rx="3" fill="var(--accent-primary)" stroke="var(--accent-secondary)" stroke-width="2"/>
+                                <text x="150" y="65" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">.class</text>
+                                <text x="150" y="78" text-anchor="middle" fill="#fff" font-size="7">(Bytecode)</text>
+                                
+                                <path d="M150 95 V125" stroke="var(--accent-secondary)" stroke-width="3"/>
+                                
+                                <!-- JVM Socket -->
+                                <rect x="110" y="125" width="80" height="40" rx="5" fill="#10b981"/>
+                                <text x="150" y="148" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">JVM Engine</text>
+                                
+                                <path d="M190 145 H230" stroke="#10b981" stroke-width="2"/>
+                                <text x="255" y="148" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-weight="700">Multi-OS Ready</text>
+                                
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent-secondary)"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <p><strong>JVM & Bytecode:</strong> Java compiles code into intermediate bytecode (`.class`). Then, the target system's **Java Virtual Machine (JVM)** translates bytecode on the fly into native hardware calls.</p>
+
+                        <div class="analogy-box" style="margin-top:1.5rem;">
+                            <i class="fas fa-plug"></i>
+                            <div>
+                                <div class="analogy-title">Analogy</div>
+                                Java acts like a <strong>universal phone charger</strong>. The cord (bytecode) fits into a charger plug body (JVM) that adapts wall currents to power any device socket.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C: Portability -->
+                    <div class="glass-card reveal-right">
+                        <div class="logo" style="margin-bottom:1.5rem;">
+                            <i class="fas fa-suitcase-rolling" style="color:var(--accent-primary); font-size:1.5rem;"></i>
+                            <h3>Code Portability (C Language)</h3>
+                        </div>
+                        <p><strong>Definition:</strong> C source code is portable, meaning the human code runs anywhere, but it must be entirely **recompiled** into separate binary packages for each operating system.</p>
+                        
+                        <div class="independence-svg-box">
+                            <!-- Portable luggage C Diagram -->
+                            <svg class="independence-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="10" width="280" height="180" rx="8" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="2"/>
+                                <!-- Source Code -->
+                                <rect x="25" y="70" width="50" height="60" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                                <text x="50" y="105" text-anchor="middle" fill="#000" font-size="10" font-weight="800">.c File</text>
+                                
+                                <path d="M85 85 L140 45" stroke="var(--accent-primary)" stroke-width="2"/>
+                                <path d="M85 100 H140" stroke="var(--accent-primary)" stroke-width="2"/>
+                                <path d="M85 115 L140 155" stroke="var(--accent-primary)" stroke-width="2"/>
+
+                                <!-- Outputs -->
+                                <rect x="150" y="25" width="80" height="30" rx="4" fill="var(--code-bg)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="190" y="44" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="800">Windows Binary</text>
+
+                                <rect x="150" y="85" width="80" height="30" rx="4" fill="var(--code-bg)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="190" y="104" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="800">macOS Binary</text>
+
+                                <rect x="150" y="145" width="80" height="30" rx="4" fill="var(--code-bg)" stroke="var(--border-color)" stroke-width="2"/>
+                                <text x="190" y="164" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="800">Linux Binary</text>
+                            </svg>
+                        </div>
+
+                        <p><strong>Native Binaries:</strong> A compiled Windows program `.exe` file will crash instantly if copied to a Mac or Linux terminal because their CPUs expect different binary formats.</p>
+
+                        <div class="analogy-box" style="margin-top:1.5rem;">
+                            <i class="fas fa-suitcase"></i>
+                            <div>
+                                <div class="analogy-title">Analogy</div>
+                                C acts like carrying <strong>travel luggage</strong>. It is portable (you can move it), but once you arrive in a new city (OS), you must unpack and reorganize contents to fit the room.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Universal Charger Interactive Showcase -->
+                <div class="universal-charger-demo glass-card reveal">
+                    <h3><i class="fas fa-bolt"></i> Interactive JVM Charger Simulation</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:2rem;">Click on a device system. Observe how the same compiled Bytecode `.class` triggers the device power state because the machine-specific JVM handles hardware connections.</p>
+                    
+                    <div class="charger-playground">
+                        <div class="device-picker">
+                            <button class="device-btn active" data-device="windows">
+                                <i class="fab fa-windows"></i> Windows PC Desktop
+                            </button>
+                            <button class="device-btn" data-device="mac">
+                                <i class="fab fa-apple"></i> Apple MacBook Pro
+                            </button>
+                            <button class="device-btn" data-device="linux">
+                                <i class="fab fa-linux"></i> Linux Enterprise Server
+                            </button>
+                        </div>
+
+                        <div class="charger-canvas" id="charger-display">
+                            <div class="charger-svg-flow" id="charger-screen" style="display:flex; justify-content:center; align-items:center;">
+                                <div style="text-align:center;">
+                                    <i class="fab fa-windows" style="font-size:3rem; color:var(--accent-secondary); margin-bottom:1rem;"></i>
+                                    <div style="font-weight:700;">Windows PC powering up...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="console-label" style="margin-top:1.5rem;">JVM Intermediate Translation logs:</div>
+                    <div class="console-terminal" id="charger-console-log" style="min-height:60px;">Bytecode -> JVM.dll (Windows Virtual Machine) -> x86 Machine Instructions -> Program runs on Windows OS!</div>
+                </div>
+
+                <!-- Portability summary comparison table -->
+                <div class="tabbed-comparison reveal" style="margin-top:4rem;">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Criteria</th>
+                                    <th>Platform Independence (Java)</th>
+                                    <th>Code Portability (C)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Compiled Output</strong></td>
+                                    <td>Bytecode (`.class`)</td>
+                                    <td>Native Machine Code (`.exe`, `.bin`)</td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td><strong>Compilation Frequency</strong></td>
+                                    <td>**Compile once**; runs on any device hosting a JVM.</td>
+                                    <td>**Recompile** source code once on each target device.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Translation Device</strong></td>
+                                    <td>JVM (Java Virtual Machine) translates bytecode at runtime.</td>
+                                    <td>CPU executes compiled binary natively at hardware limit.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="independence">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7 – Procedural vs OOP -->
+        <section id="procedural-oop">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Module 7</span>
+                    <h2 class="section-title">Procedural vs Object-Oriented Programming</h2>
+                    <p class="section-desc">How should we structure programs? Let's check step-by-step Procedural pipelines compared to Object-Oriented component blueprints.</p>
+                </div>
+
+                <div class="oop-split">
+                    <!-- Procedural Programming -->
+                    <div class="glass-card reveal-left">
+                        <div class="logo" style="margin-bottom:1.5rem;">
+                            <i class="fas fa-list-ol" style="color:var(--accent-primary); font-size:1.5rem;"></i>
+                            <h3>Procedural Programming</h3>
+                        </div>
+                        <p><strong>Definition:</strong> A programming paradigm based on the concept of 'procedure calls'. Programs are structured as linear, step-by-step sequences of commands and function calls.</p>
+                        
+                        <div class="software-illustrations" style="margin:2rem 0;">
+                            <!-- Procedural flow SVG -->
+                            <svg viewBox="0 0 200 120" style="width:80%; height:auto;" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="10" width="180" height="100" rx="8" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="2"/>
+                                <rect x="30" y="25" width="140" height="20" rx="4" fill="rgba(99, 102, 241, 0.1)" stroke="var(--accent-primary)"/>
+                                <text x="100" y="38" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-weight="700">Step 1: Get Ingredients</text>
+                                
+                                <rect x="30" y="50" width="140" height="20" rx="4" fill="rgba(99, 102, 241, 0.1)" stroke="var(--accent-primary)"/>
+                                <text x="100" y="63" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-weight="700">Step 2: Mix & Cook</text>
+                                
+                                <rect x="30" y="75" width="140" height="20" rx="4" fill="rgba(99, 102, 241, 0.1)" stroke="var(--accent-primary)"/>
+                                <text x="100" y="88" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-weight="700">Step 3: Serve Hot</text>
+                            </svg>
+                        </div>
+
+                        <p><strong>Languages:</strong> C Language, FORTRAN, ALGOL, BASIC.</p>
+                        
+                        <div class="analogy-box" style="margin-top:1.5rem;">
+                            <i class="fas fa-receipt"></i>
+                            <div>
+                                <div class="analogy-title">Analogy</div>
+                                Following a <strong>baking recipe</strong> step-by-step. You carry out instructions in sequential order until the cake is baked.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Object-Oriented Programming (OOP) -->
+                    <div class="glass-card reveal-right">
+                        <div class="logo" style="margin-bottom:1.5rem;">
+                            <i class="fas fa-cubes" style="color:var(--accent-secondary); font-size:1.5rem;"></i>
+                            <h3>Object-Oriented Programming (OOP)</h3>
+                        </div>
+                        <p><strong>Definition:</strong> A paradigm centered around 'objects' that combine attributes (data) and methods (behaviors) into unified modules.</p>
+                        
+                        <div class="software-illustrations" style="margin:2rem 0;">
+                            <!-- Object component SVG -->
+                            <svg viewBox="0 0 200 120" style="width:80%; height:auto;" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="10" width="180" height="100" rx="8" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="2"/>
+                                <circle cx="100" cy="60" r="30" fill="rgba(6, 182, 212, 0.1)" stroke="var(--accent-secondary)" stroke-width="2"/>
+                                <text x="100" y="55" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-weight="800">Car Object</text>
+                                <text x="100" y="68" text-anchor="middle" fill="var(--text-secondary)" font-size="7">Engine | Brake</text>
+                                
+                                <circle cx="45" cy="60" r="15" fill="var(--card-bg)" stroke="var(--border-color)"/>
+                                <text x="45" y="63" text-anchor="middle" fill="var(--text-primary)" font-size="7">Wheel</text>
+                                
+                                <circle cx="155" cy="60" r="15" fill="var(--card-bg)" stroke="var(--border-color)"/>
+                                <text x="155" y="63" text-anchor="middle" fill="var(--text-primary)" font-size="7">Driver</text>
+                            </svg>
+                        </div>
+
+                        <p><strong>Languages:</strong> Java, C++, Python, C#, JavaScript.</p>
+
+                        <div class="analogy-box" style="margin-top:1.5rem;">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <div class="analogy-title">Analogy</div>
+                                Building a <strong>car out of assembly parts</strong>. The car has properties (color, speed) and modules (engine, steering wheel) that coordinate together.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Pillars cards -->
+                <div class="section-header reveal" style="margin-top:5rem; margin-bottom:2rem;">
+                    <h3 style="font-size:2rem;">The 4 Pillars of OOP</h3>
+                </div>
+                <div class="oop-pillars-grid">
+                    <!-- Encapsulation -->
+                    <div class="glass-card reveal">
+                        <h4><i class="fas fa-capsules"></i> 1. Encapsulation</h4>
+                        <p style="font-size:0.875rem; margin-top:0.5rem; color:var(--text-secondary);">Packaging properties and functions into a single class unit, and restricting direct external updates (using keywords like `private`). Prevents unauthorized data modifications.</p>
+                    </div>
+
+                    <!-- Inheritance -->
+                    <div class="glass-card reveal" style="transition-delay:0.1s;">
+                        <h4><i class="fas fa-sitemap"></i> 2. Inheritance</h4>
+                        <p style="font-size:0.875rem; margin-top:0.5rem; color:var(--text-secondary);">Creating a child class that inherits properties and actions from a parent class. Saves repeating duplicate code structures across programs.</p>
+                    </div>
+
+                    <!-- Polymorphism -->
+                    <div class="glass-card reveal" style="transition-delay:0.2s;">
+                        <h4><i class="fas fa-shapes"></i> 3. Polymorphism</h4>
+                        <p style="font-size:0.875rem; margin-top:0.5rem; color:var(--text-secondary);">The word means 'many forms'. It allows child classes to override parent methods to execute custom tasks while sharing the method's name.</p>
+                    </div>
+
+                    <!-- Abstraction -->
+                    <div class="glass-card reveal" style="transition-delay:0.3s;">
+                        <h4><i class="fas fa-eye-slash"></i> 4. Abstraction</h4>
+                        <p style="font-size:0.875rem; margin-top:0.5rem; color:var(--text-secondary);">Hiding complex behind-the-scene calculations and offering a clean public interface. Similar to driving a car using only steering and brake pedals without knowing thermodynamics.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive OOP Dog Visualizer -->
+                <div class="dog-visualizer-section reveal">
+                    <div class="glass-card dog-visualizer-card">
+                        <div class="dog-canvas-area">
+                            <div class="dog-animation-wrapper">
+                                <!-- Dog Bubble -->
+                                <div class="dog-bark-bubble" id="dog-bubble">Woof!</div>
+                                
+                                <!-- Dog SVG Vector -->
+                                <svg class="dog-svg-element" id="dog-visual-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Tail -->
+                                    <path d="M 40,110 C 20,90 20,70 30,60" stroke="#b45309" stroke-width="12" stroke-linecap="round" fill="none"/>
+                                    <!-- Body -->
+                                    <ellipse cx="100" cy="120" rx="55" ry="35" fill="#d97706"/>
+                                    <!-- Legs -->
+                                    <rect x="65" y="145" width="14" height="35" rx="5" fill="#b45309"/>
+                                    <rect x="120" y="145" width="14" height="35" rx="5" fill="#b45309"/>
+                                    <!-- Neck/Head -->
+                                    <path d="M 130,110 L 155,75 L 175,90 L 145,125 Z" fill="#d97706"/>
+                                    <circle cx="160" cy="65" r="28" fill="#d97706"/>
+                                    <!-- Ear -->
+                                    <path d="M 140,55 C 130,70 135,100 145,100" stroke="#b45309" stroke-width="10" stroke-linecap="round" fill="none"/>
+                                    <!-- Nose -->
+                                    <circle cx="185" cy="65" r="7" fill="#000"/>
+                                    <!-- Eye -->
+                                    <circle cx="165" cy="55" r="4" fill="#000"/>
+                                    <!-- Collar -->
+                                    <rect x="132" y="88" width="18" height="6" rx="2" fill="#ef4444" transform="rotate(-15 132 88)"/>
+                                </svg>
+
+                                <!-- Food bowl -->
+                                <svg class="dog-food-bowl" id="dog-bowl" width="60" height="30" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 5 25 L 15 5 H 45 L 55 25 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                                    <ellipse id="bowl-kibbles" cx="30" cy="8" rx="14" ry="4" fill="#78350f"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="dog-controls-panel">
+                            <h3><i class="fas fa-paw" style="color:var(--accent-primary);"></i> Dog Class Object Instance</h3>
+                            <p style="font-size:0.875rem; color:var(--text-secondary);">Set custom parameters to change object properties. Click method buttons to trigger object actions.</p>
+                            
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                <div>
+                                    <label for="dog-name-input" style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">Name Property</label>
+                                    <input type="text" id="dog-name-input" class="form-input" style="width:100%;" value="Buddy">
+                                </div>
+                                <div>
+                                    <label for="dog-age-input" style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">Age Property</label>
+                                    <input type="number" id="dog-age-input" class="form-input" style="width:100%;" value="3" min="1" max="15">
+                                </div>
+                            </div>
+
+                            <div class="dog-props-table">
+                                <div class="dog-props-row">
+                                    <span>dogInstance.name</span>
+                                    <span class="dog-prop-val" id="dog-prop-name">Buddy</span>
+                                </div>
+                                <div class="dog-props-row">
+                                    <span>dogInstance.breed</span>
+                                    <span class="dog-prop-val">Golden Retriever</span>
+                                </div>
+                                <div class="dog-props-row">
+                                    <span>dogInstance.age</span>
+                                    <span class="dog-prop-val" id="dog-prop-age">3</span>
+                                </div>
+                            </div>
+
+                            <div class="dog-methods-buttons">
+                                <button class="btn btn-primary" id="oop-bark"><i class="fas fa-volume-up"></i> .bark()</button>
+                                <button class="btn btn-secondary" id="oop-eat"><i class="fas fa-cookie-bite"></i> .eat()</button>
+                                <button class="btn btn-secondary" id="oop-run" style="grid-column: span 2;"><i class="fas fa-running"></i> .run()</button>
+                            </div>
+
+                            <div class="dog-console-log">
+                                <div style="font-weight:700; font-size:0.7rem; color:var(--accent-secondary); margin-bottom:0.25rem;">Object Console Stream:</div>
+                                <div id="dog-console-text">Waiting for method call...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paradigm comparison table -->
+                <div class="tabbed-comparison reveal" style="margin-top:4rem;">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Criteria</th>
+                                    <th>Procedural Programming</th>
+                                    <th>Object-Oriented Programming (OOP)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Program Focus</strong></td>
+                                    <td>Focuses on step-by-step algorithms, calculations, and functions.</td>
+                                    <td>Focuses on entities combining attributes (data) and methods.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>System Design</strong></td>
+                                    <td>Top-down design layout. Breaks tasks into smaller sub-functions.</td>
+                                    <td>Bottom-up design. Builds models that coordinate together.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Security</strong></td>
+                                    <td>No data encapsulation. Variables are often shared globally.</td>
+                                    <td>High security. Data is hidden using Encapsulation.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Code Reuse</strong></td>
+                                    <td>Requires copying functions or copying parameters.</td>
+                                    <td>Supports Inheritance and Polymorphism to reuse code structures.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="procedural-oop">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8 – Interactive Quiz -->
+        <section id="quiz">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Interactive Exam</span>
+                    <h2 class="section-title">Programming Fundamentals Quiz</h2>
+                    <p class="section-desc">Test your understanding! Take this 15-question comprehensive quiz covering classifications, compilers, timeline milestones, C code, and OOP pillars.</p>
+                </div>
+
+                <div class="quiz-wrapper glass-card reveal">
+                    <!-- Progress Bar -->
+                    <div class="quiz-progress-bar-container">
+                        <div class="quiz-progress-bar" id="quiz-progress"></div>
+                    </div>
+
+                    <!-- Setup Screen -->
+                    <div class="quiz-setup-panel" id="quiz-setup-area" style="text-align:center; padding:2rem 0;">
+                        <i class="fas fa-trophy" style="font-size:4rem; color:var(--accent-secondary); margin-bottom:1.5rem;"></i>
+                        <h3>Are you ready to test your knowledge?</h3>
+                        <p style="color:var(--text-secondary); margin-bottom:2rem; max-width:500px; margin-left:auto; margin-right:auto; margin-top:0.5rem;">The quiz contains 15 randomized multiple-choice questions. Score at least 80% to earn the Master coder badge!</p>
+                        <button class="btn btn-primary btn-primary:hover" id="quiz-start-btn">
+                            <i class="fas fa-check"></i> Start Quiz Now
+                        </button>
+                    </div>
+
+                    <!-- Play Screen -->
+                    <div class="quiz-play-panel" id="quiz-play-area" style="display:none;">
+                        <div class="quiz-meta">
+                            <span id="quiz-q-number">Question 1 of 15</span>
+                            <span>Points: +1 per answer</span>
+                        </div>
+                        <h4 class="quiz-question-text" id="quiz-question">Question body placeholder?</h4>
+                        
+                        <div class="quiz-options-list" id="quiz-options">
+                            <!-- Options buttons generated dynamically -->
+                        </div>
+
+                        <!-- Feedback Panel -->
+                        <div class="quiz-feedback-box" id="quiz-feedback">
+                            <div class="quiz-feedback-title"><i class="fas fa-check-circle"></i> Correct!</div>
+                            <div class="quiz-feedback-explanation">Explanation summary details.</div>
+                        </div>
+
+                        <div class="quiz-action-area" style="margin-top:2rem;">
+                            <button class="btn btn-primary" id="quiz-next-btn" style="display:none;">
+                                Next Question <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Results Screen -->
+                    <div class="quiz-results-panel" id="quiz-results-area">
+                        <div class="quiz-score-circle">
+                            <span class="quiz-score-val" id="quiz-score-num">0</span>
+                            <span class="quiz-score-total">out of 15</span>
+                            <span class="quiz-score-val" id="quiz-score-pct" style="font-size:1rem; color:var(--accent-secondary); margin-top:0.25rem;">0%</span>
+                        </div>
+                        <h3 class="quiz-performance-msg" id="quiz-perf-msg">Master coder in the making!</h3>
+                        <p class="quiz-performance-desc" id="quiz-perf-desc">Congratulations! You've mastered software classifications, compilation flows, timeline evolution, JVM mechanics, and OOP paradigms.</p>
+                        <button class="btn btn-primary" id="quiz-restart-btn">
+                            <i class="fas fa-redo"></i> Restart Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9 – Summary Recap -->
+        <section id="summary">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Summary Dashboard</span>
+                    <h2 class="section-title">What You Learned Today</h2>
+                    <p class="section-desc">A brief recap of the core takeaways from the programming fundamentals curriculum. Review these points anytime.</p>
+                </div>
+
+                <div class="recap-grid">
+                    <!-- Recap 1 -->
+                    <div class="glass-card recap-card reveal">
+                        <div class="recap-icon-box"><i class="fas fa-cog"></i></div>
+                        <div>
+                            <h4 class="recap-title">Software Types</h4>
+                            <p class="recap-desc">System software manages hardware (like wiring in a house); Application software serves direct user tasks (like home appliances).</p>
+                        </div>
+                    </div>
+
+                    <!-- Recap 2 -->
+                    <div class="glass-card recap-card reveal" style="transition-delay:0.1s;">
+                        <div class="recap-icon-box"><i class="fas fa-microchip"></i></div>
+                        <div>
+                            <h4 class="recap-title">Language Levels</h4>
+                            <p class="recap-desc">Low-level links directly to motherboard CPU opcodes; High-level uses readable syntax structures abstracting hardware.</p>
+                        </div>
+                    </div>
+
+                    <!-- Recap 3 -->
+                    <div class="glass-card recap-card reveal" style="transition-delay:0.2s;">
+                        <div class="recap-icon-box"><i class="fas fa-code-branch"></i></div>
+                        <div>
+                            <h4 class="recap-title">Open vs Proprietary</h4>
+                            <p class="recap-desc">Open Source code allows public editing and community collaborations; Proprietary limits usage via closed copyright licenses.</p>
+                        </div>
+                    </div>
+
+                    <!-- Recap 4 -->
+                    <div class="glass-card recap-card reveal" style="transition-delay:0.3s;">
+                        <div class="recap-icon-box"><i class="fas fa-hammer"></i></div>
+                        <div>
+                            <h4 class="recap-title">Compiler vs Interpreter</h4>
+                            <p class="recap-desc">Compilers build standalone binaries before execution; Interpreters translate code statements line-by-line during runtime.</p>
+                        </div>
+                    </div>
+
+                    <!-- Recap 5 -->
+                    <div class="glass-card recap-card reveal" style="transition-delay:0.4s;">
+                        <div class="recap-icon-box"><i class="fas fa-plug"></i></div>
+                        <div>
+                            <h4 class="recap-title">Platform Independence</h4>
+                            <p class="recap-desc">Java compiles once to Bytecode which plugs into platform-specific JVM translators to run everywhere.</p>
+                        </div>
+                    </div>
+
+                    <!-- Recap 6 -->
+                    <div class="glass-card recap-card reveal" style="transition-delay:0.5s;">
+                        <div class="recap-icon-box"><i class="fas fa-cubes"></i></div>
+                        <div>
+                            <h4 class="recap-title">Procedural vs OOP</h4>
+                            <p class="recap-desc">Procedural follows step-by-step linear function tracks; OOP wraps attributes and actions into interactive object blueprints.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mark complete button -->
+                <div style="text-align:center; margin-top:3rem;">
+                    <button class="btn btn-secondary mark-complete-btn" data-section="summary">
+                        <i class="far fa-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Back-to-Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer Area -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Branding -->
+                <div class="footer-brand">
+                    <h3><i class="fas fa-terminal"></i> ProgFundamentals</h3>
+                    <p style="font-size:0.9rem; margin-top:0.5rem; line-height:1.7;">An educational visual portal developed to explain core computer science topics to first-year engineering students.</p>
+                    <div class="footer-social-icons">
+                        <a href="#" class="social-icon-btn" aria-label="GitHub Link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon-btn" aria-label="LinkedIn Link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon-btn" aria-label="Twitter Link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <nav class="footer-links-list">
+                        <a href="#software-types">Software Classifications</a>
+                        <a href="#languages">Language Abstractions</a>
+                        <a href="#evolution">Language History Timeline</a>
+                        <a href="#compiler-interpreter">Compiler vs Interpreter</a>
+                        <a href="#independence">Platform Portability</a>
+                        <a href="#procedural-oop">Procedural vs OOP Design</a>
+                        <a href="#quiz">Practice Exam</a>
+                    </nav>
+                </div>
+
+                <!-- Contact Area -->
+                <div class="footer-contact">
+                    <h4>Submit Feedback</h4>
+                    <form class="footer-contact-form" onsubmit="event.preventDefault(); alert('Thank you for your feedback!'); this.reset();">
+                        <input type="email" class="form-input" placeholder="Your Email Address" required>
+                        <textarea class="form-input" placeholder="Have any questions or suggestions?" required></textarea>
+                        <button class="btn btn-primary" type="submit" style="padding:0.5rem 1.25rem; font-size:0.85rem; align-self:flex-start;">
+                            Send Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Meta Details -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Programming Fundamentals Educational Project. Created for first-year engineering course curriculums.</p>
+                <div class="footer-badges">
+                    <span class="footer-badge">HTML5 Semantic Structure</span>
+                    <span class="footer-badge">CSS3 Custom Variables</span>
+                    <span class="footer-badge">Vanilla JavaScript</span>
+                    <span class="footer-badge">Mobile Responsive Grid</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Engine -->
+    <script src="script.js"></script>
+</body>
+</html>
